@@ -1,0 +1,18 @@
+{
+  "routes": {
+    "/": {},
+    "/about": {},
+    "/destinations": {},
+    "/faq": {},
+    "/favorites": {},
+    "/home": {},
+    "/login": {},
+    "/map": {},
+    "/privacy": {},
+    "/profile": {},
+    "/register": {},
+    "/reviews": {},
+    "/search": {},
+    "/terms": {}
+  }
+}
