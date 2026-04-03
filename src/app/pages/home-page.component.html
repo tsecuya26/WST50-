@@ -1,0 +1,43 @@
+<div class="home-page">
+  <div class="home-container">
+    <header class="home-header">
+      <h1 class="home-title">Discover the Philippines</h1>
+      <p class="home-subtitle">
+        From the crystal clear waters of Palawan to the historic streets of Vigan, find your next adventure in our 7,641 islands.
+      </p>
+    </header>
+
+    <!-- Search & Filter -->
+    <app-search-bar (searchChange)="onSearch($event)"></app-search-bar>
+    
+    <div class="home-status">
+      @if (loading()) {
+        Discovering amazing destinations...
+      } @else {
+        Showing {{ filteredDestinations().length }} amazing destinations
+      }
+    </div>
+
+    @if (loading()) {
+      <div class="loading-container">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading destinations...</p>
+      </div>
+    } @else {
+      <!-- Grid -->
+      <div class="home-grid">
+        @for (dest of filteredDestinations(); track dest.id) {
+          <app-destination-card [destination]="dest"></app-destination-card>
+        }
+      </div>
+      
+      @if (filteredDestinations().length === 0) {
+        <div class="no-results">
+          <div class="material-icons no-results-icon">search_off</div>
+          <h2 class="no-results-title">No destinations found matching your search.</h2>
+          <button (click)="onSearch('')" class="clear-search-btn">Clear search and show all</button>
+        </div>
+      }
+    }
+  </div>
+</div>

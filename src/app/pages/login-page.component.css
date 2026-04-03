@@ -1,0 +1,143 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-gray-50);
+  padding: 6rem 1rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .login-page {
+    padding: 8rem 1.5rem 5rem;
+  }
+}
+
+.login-card {
+  background-color: var(--color-white);
+  padding: 2rem;
+  border-radius: 2rem;
+  box-shadow: var(--shadow-2xl);
+  width: 100%;
+  max-width: 28rem;
+  border: 1px solid var(--color-gray-100);
+}
+
+@media (min-width: 768px) {
+  .login-card {
+    padding: 3rem;
+    border-radius: 3rem;
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.login-logo-wrapper {
+  width: 5rem;
+  height: 5rem;
+  background-color: rgba(16, 185, 129, 0.1);
+  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+
+.login-logo {
+  font-size: 2.25rem;
+  color: var(--color-primary);
+}
+
+.login-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.login-subtitle {
+  color: var(--color-gray-600);
+}
+
+.highlight {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  margin-left: 0.5rem;
+  color: var(--color-gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.form-input {
+  width: 100%;
+  background-color: var(--color-gray-50);
+  padding: 1.25rem 2rem;
+  border-radius: 1.5rem;
+  outline: none;
+  border: 1px solid transparent;
+  transition: var(--transition-base);
+}
+
+.form-input:focus {
+  border-color: rgba(16, 185, 129, 0.2);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+.login-submit-btn {
+  width: 100%;
+  padding: 1.25rem;
+  font-size: 1.125rem;
+  border-radius: 1.5rem;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-base);
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+}
+
+.login-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.login-footer {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.footer-text {
+  color: var(--color-gray-400);
+}
+
+.footer-link {
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-left: 0.5rem;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}

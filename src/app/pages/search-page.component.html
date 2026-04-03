@@ -1,0 +1,41 @@
+<div class="search-page">
+  <div class="search-container">
+    <div class="search-header">
+      <h1 class="search-title">Search Destinations</h1>
+      <app-search-bar (searchChange)="onSearch($event)"></app-search-bar>
+    </div>
+
+    @if (loading()) {
+      <div class="loading-container">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Preparing search...</p>
+      </div>
+    } @else if (searchQuery()) {
+      <div class="results-header">
+        <h2 class="results-title">
+          Search results for <span class="query-text">"{{ searchQuery() }}"</span>
+          <span class="results-count">({{ filteredDestinations().length }} found)</span>
+        </h2>
+      </div>
+
+      @if (filteredDestinations().length > 0) {
+        <div class="results-grid">
+          @for (dest of filteredDestinations(); track dest.id) {
+            <app-destination-card [destination]="dest"></app-destination-card>
+          }
+        </div>
+      } @else {
+        <div class="no-results">
+          <span class="material-icons no-results-icon">sentiment_dissatisfied</span>
+          <h3 class="no-results-title">We couldn't find any matches</h3>
+          <p class="no-results-text">Try searching for something else like "Palawan" or "Beach"</p>
+        </div>
+      }
+    } @else {
+      <div class="search-placeholder">
+        <span class="material-icons placeholder-icon">travel_explore</span>
+        <h3 class="placeholder-title">Start typing to find your next adventure</h3>
+      </div>
+    }
+  </div>
+</div>

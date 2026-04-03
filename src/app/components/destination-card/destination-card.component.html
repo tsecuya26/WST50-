@@ -1,0 +1,29 @@
+<div class="destination-card group">
+  <!-- Favorite Button -->
+  <button 
+    (click)="toggleFavorite($event)"
+    class="favorite-btn"
+    [class.is-favorite]="isFavorite()">
+    <span class="material-icons favorite-icon">{{ isFavorite() ? 'favorite' : 'favorite_border' }}</span>
+  </button>
+
+  <div [routerLink]="['/destination', destination().id]" class="card-content">
+    <img [src]="destination().image" [alt]="destination().name" 
+         class="card-image" referrerpolicy="no-referrer">
+    <div class="card-overlay"></div>
+    <div class="card-info">
+      <div class="location-badge">
+        <span class="material-icons location-icon">location_on</span>
+        <span class="location-text">Philippines</span>
+      </div>
+      <h3 class="card-title">{{ destination().name }}</h3>
+      <p class="card-description">
+        {{ destination().description }}
+      </p>
+      <div class="card-footer">
+        <span class="footer-text">View Details</span>
+        <span class="material-icons footer-icon">arrow_forward</span>
+      </div>
+    </div>
+  </div>
+</div>

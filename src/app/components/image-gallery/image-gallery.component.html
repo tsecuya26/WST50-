@@ -1,0 +1,35 @@
+<div class="gallery-grid">
+  @for (img of images(); track img; let i = $index) {
+    <div 
+      (click)="selectedImage.set(img)"
+      (keyup.enter)="selectedImage.set(img)"
+      tabindex="0"
+      role="button"
+      [attr.aria-label]="'View Gallery Image ' + (i + 1)"
+      class="gallery-item">
+      <img [src]="img" [alt]="'Gallery Image ' + (i + 1)" 
+           class="gallery-image" referrerpolicy="no-referrer">
+      <div class="gallery-overlay"></div>
+    </div>
+  }
+</div>
+
+<!-- Lightbox -->
+@if (selectedImage()) {
+  <div 
+    #lightbox
+    (click)="selectedImage.set(null)"
+    (keyup.escape)="selectedImage.set(null)"
+    tabindex="0"
+    role="dialog"
+    aria-modal="true"
+    class="lightbox-overlay">
+    <img [src]="selectedImage()" alt="Selected Image" 
+         class="lightbox-image" referrerpolicy="no-referrer">
+    <button 
+      (click)="selectedImage.set(null)"
+      class="lightbox-close">
+      <span class="material-icons close-icon">close</span>
+    </button>
+  </div>
+}

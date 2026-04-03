@@ -1,0 +1,33 @@
+<section class="destination-grid-section">
+  <div class="grid-header">
+    <h2 class="grid-title">Discover Hidden Gems</h2>
+    <p class="grid-subtitle">Explore the most beautiful spots in the Philippines</p>
+    
+    <!-- Search Bar -->
+    <div class="grid-search-wrapper">
+      <input type="text" placeholder="Where do you want to go?" class="grid-search-input">
+      <span class="material-icons search-icon">search</span>
+      <button routerLink="/home" class="btn btn-primary btn-search">
+        Explore
+      </button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <p class="loading-text">Fetching destinations...</p>
+    </div>
+  } @else {
+    <!-- Grid -->
+    <div class="destination-grid">
+      @for (dest of destinations(); track dest.id) {
+        <app-destination-card [destination]="dest"></app-destination-card>
+      }
+    </div>
+  }
+
+  <div class="grid-footer">
+    <button routerLink="/home" class="btn btn-primary btn-view-all">View All Destinations</button>
+  </div>
+</section>

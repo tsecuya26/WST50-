@@ -1,0 +1,63 @@
+.map-page {
+  padding-top: 8rem;
+  padding-bottom: 3rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .map-page {
+    padding-top: 16rem;
+    padding-bottom: 5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+.map-title {
+  font-size: 2.25rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .map-title {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.map-subtitle {
+  font-size: 1.25rem;
+  color: var(--color-gray-600);
+  margin-bottom: 3rem;
+}
+
+.map-image-wrapper {
+  border-radius: 1.5rem;
+  overflow: hidden;
+  height: 250px;
+  box-shadow: var(--shadow-2xl);
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .map-image-wrapper {
+    border-radius: 2.5rem;
+    height: 400px;
+  }
+}
+
+.map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .map-page {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+}

@@ -1,0 +1,133 @@
+@if (destination(); as dest) {
+  <div class="destination-page">
+    <div class="destination-container">
+      <!-- Header -->
+      <header class="destination-header">
+        <div class="header-info">
+          <div class="location-badge">
+            <span class="material-icons location-icon">location_on</span>
+            <span class="location-text">Philippines</span>
+          </div>
+          <h1 class="destination-title">{{ dest.name }}</h1>
+        </div>
+        
+        <!-- Weather Widget -->
+        <app-weather-widget [lat]="dest.location.lat" [lon]="dest.location.lon"></app-weather-widget>
+      </header>
+
+      <!-- Main Content -->
+      <div class="destination-content">
+        <!-- Left: Gallery & Description -->
+        <div class="main-column">
+          <div class="hero-image-wrapper">
+            <img [src]="dest.image" [alt]="dest.name" class="hero-image" referrerpolicy="no-referrer">
+            <div class="hero-overlay"></div>
+            
+            <!-- Favorite Toggle -->
+            <button (click)="toggleFavorite()" 
+                    class="favorite-toggle"
+                    [class.is-favorite]="isFavorite()">
+              <span class="material-icons">{{ isFavorite() ? 'favorite' : 'favorite_border' }}</span>
+            </button>
+          </div>
+
+          <section class="about-section">
+            <h2 class="section-title">About this Destination</h2>
+            <p class="section-description">
+              {{ dest.description }}
+            </p>
+            
+            <div class="info-grid">
+              <div class="info-card activities-card">
+                <h3 class="info-card-title">
+                  <span class="material-icons info-icon">explore</span>
+                  Top Activities
+                </h3>
+                <ul class="activities-list">
+                  @for (act of dest.activities; track act) {
+                    <li class="activity-item">
+                      <span class="material-icons activity-bullet">circle</span>
+                      {{ act }}
+                    </li>
+                  }
+                </ul>
+              </div>
+              <div class="info-card timing-card">
+                <h3 class="info-card-title">
+                  <span class="material-icons info-icon">calendar_today</span>
+                  Best Time to Visit
+                </h3>
+                <p class="timing-text">
+                  {{ dest.bestTime }}
+                </p>
+                <div class="pro-tip">
+                  Pro Tip: Book in advance during peak season!
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Image Gallery -->
+          <section class="gallery-section">
+            <h2 class="section-title">Visual Journey</h2>
+            <app-image-gallery [images]="galleryImages()"></app-image-gallery>
+          </section>
+        </div>
+
+        <!-- Right: Sidebar -->
+        <aside class="sidebar-column">
+          <div class="sidebar-sticky">
+            <!-- Quick Info Card -->
+            <div class="plan-card">
+              <h3 class="plan-title">Plan Your Visit</h3>
+              <div class="plan-details">
+                <div class="plan-item">
+                  <div class="plan-icon-wrapper">
+                    <span class="material-icons plan-icon">map</span>
+                  </div>
+                  <div class="plan-text">
+                    <div class="plan-label">Location</div>
+                    <div class="plan-value">Philippines</div>
+                  </div>
+                </div>
+                <div class="plan-item">
+                  <div class="plan-icon-wrapper">
+                    <span class="material-icons plan-icon">language</span>
+                  </div>
+                  <div class="plan-text">
+                    <div class="plan-label">Language</div>
+                    <div class="plan-value">Filipino / English</div>
+                  </div>
+                </div>
+              </div>
+              <button class="book-btn">Book This Trip</button>
+            </div>
+
+            <!-- Related Destinations -->
+            <div class="related-card">
+              <h3 class="related-title">Nearby Gems</h3>
+              <div class="related-list">
+                @for (other of otherDestinations(); track other.id) {
+                  <a [routerLink]="['/destination', other.id]" class="related-item">
+                    <div class="related-image-wrapper">
+                      <img [src]="other.image" [alt]="other.name" class="related-image" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="related-info">
+                      <h4 class="related-name">{{ other.name }}</h4>
+                      <p class="related-time">{{ other.bestTime }}</p>
+                    </div>
+                  </a>
+                }
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="not-found-container">
+    <h2 class="not-found-title">Destination not found</h2>
+    <a routerLink="/home" class="back-home-link">Back to Home</a>
+  </div>
+}

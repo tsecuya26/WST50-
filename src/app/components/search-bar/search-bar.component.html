@@ -1,0 +1,13 @@
+<div class="search-bar-wrapper" [formGroup]="searchForm">
+  <input 
+    type="text" 
+    formControlName="query"
+    placeholder="Where do you want to go?" 
+    class="search-input">
+  <span class="material-icons search-icon">search</span>
+  <button 
+    (click)="onSearch()"
+    class="search-button">
+    Explore
+  </button>
+</div>

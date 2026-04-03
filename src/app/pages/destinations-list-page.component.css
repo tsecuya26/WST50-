@@ -1,0 +1,123 @@
+.destinations-list-page {
+  padding-top: 6rem;
+  padding-bottom: 3rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  min-height: 100vh;
+  background-color: var(--color-gray-50);
+}
+
+@media (min-width: 768px) {
+  .destinations-list-page {
+    padding-top: 8rem;
+    padding-bottom: 5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+.destinations-container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+}
+
+.destinations-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .destinations-header {
+    margin-bottom: 4rem;
+  }
+}
+
+.destinations-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-gray-900);
+}
+
+@media (min-width: 768px) {
+  .destinations-title {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.destinations-subtitle {
+  font-size: 1rem;
+  color: var(--color-gray-600);
+  max-width: 42rem;
+  margin: 0 auto;
+  line-height: 1.625;
+}
+
+@media (min-width: 768px) {
+  .destinations-subtitle {
+    font-size: 1.25rem;
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  items-center: center;
+  justify-content: center;
+  padding: 5rem 0;
+  gap: 1rem;
+}
+
+.loading-spinner {
+  width: 4rem;
+  height: 4rem;
+  border: 4px solid rgba(16, 185, 129, 0.2);
+  border-top: 4px solid var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  font-size: 1.125rem;
+  color: var(--color-gray-500);
+  font-weight: 500;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.destinations-grid {
+  display: grid;
+  grid-template-cols: 1fr;
+  gap: 2rem;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+
+@media (min-width: 640px) {
+  .destinations-grid {
+    grid-template-cols: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .destinations-list-page {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+  
+  .destinations-title {
+    font-size: 4.5rem;
+  }
+  
+  .destinations-grid {
+    grid-template-cols: repeat(4, 1fr);
+  }
+}

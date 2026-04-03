@@ -1,0 +1,59 @@
+<nav [class.navbar-scrolled]="isScrolled()" class="navbar">
+  <div class="navbar-container">
+    <!-- Logo -->
+    <div routerLink="/" class="navbar-logo">
+      <span class="material-icons logo-icon">explore</span>
+      <span class="logo-text">ExploreMorePH</span>
+    </div>
+
+    <!-- Navigation Links -->
+    <ul class="navbar-links">
+      <li><a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Discover</a></li>
+      <li><a routerLink="/destinations" routerLinkActive="active-link" class="nav-link">Destinations</a></li>
+      @if (authService.isLoggedIn()) {
+        <li><a routerLink="/favorites" routerLinkActive="active-link" class="nav-link">Favorites</a></li>
+      }
+      <li><a routerLink="/about" routerLinkActive="active-link" class="nav-link">About Us</a></li>
+    </ul>
+
+    <!-- Auth Buttons -->
+    <div class="navbar-auth">
+      @if (!authService.isLoggedIn()) {
+        <button routerLink="/login" class="btn-login">Log in</button>
+        <button routerLink="/register" class="btn btn-primary btn-sm">Sign in</button>
+      } @else {
+        <div class="user-profile">
+          <a routerLink="/profile" class="profile-link">
+            <div class="profile-avatar">
+              <span class="material-icons avatar-icon">person</span>
+            </div>
+            <span class="profile-name">{{ authService.currentUser()?.name }}</span>
+          </a>
+          <button (click)="logout()" class="btn-logout">Logout</button>
+        </div>
+      }
+    </div>
+
+    <!-- Mobile Toggle -->
+    <button (click)="toggleMenu()" class="navbar-toggle">
+      <span class="material-icons">{{ isMenuOpen() ? 'close' : 'menu' }}</span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div [class.mobile-menu-open]="isMenuOpen()" class="mobile-menu">
+    <ul class="mobile-links">
+      <li><a routerLink="/" (click)="closeMenu()" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" class="mobile-link">Discover</a></li>
+      <li><a routerLink="/destinations" (click)="closeMenu()" routerLinkActive="active-link" class="mobile-link">Destinations</a></li>
+      @if (authService.isLoggedIn()) {
+        <li><a routerLink="/favorites" (click)="closeMenu()" routerLinkActive="active-link" class="mobile-link">Favorites</a></li>
+        <li><a routerLink="/profile" (click)="closeMenu()" routerLinkActive="active-link" class="mobile-link">Profile</a></li>
+        <li><button (click)="logout()" class="mobile-link logout-mobile">Logout</button></li>
+      } @else {
+        <li><a routerLink="/login" (click)="closeMenu()" class="mobile-link">Log in</a></li>
+        <li><a routerLink="/register" (click)="closeMenu()" class="mobile-link mobile-btn-primary">Sign in</a></li>
+      }
+      <li><a routerLink="/about" (click)="closeMenu()" routerLinkActive="active-link" class="mobile-link">About Us</a></li>
+    </ul>
+  </div>
+</nav>

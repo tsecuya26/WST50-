@@ -1,0 +1,51 @@
+<div class="weather-widget">
+  <div class="weather-header">
+    <div class="weather-label">
+      <span class="material-icons label-icon">cloud_queue</span>
+      <span class="label-text">Live Weather</span>
+    </div>
+    <div class="live-indicator"></div>
+  </div>
+
+  @if (loading()) {
+    <div class="weather-loading">
+      <div class="weather-spinner"></div>
+      <p class="weather-loading-text">Fetching data...</p>
+    </div>
+  } @else if (weather(); as w) {
+    <div class="weather-main">
+      <div class="temp-info">
+        <div class="temperature">{{ w.main.temp | number:'1.0-0' }}°C</div>
+        <div class="description">{{ w.weather[0].description }}</div>
+      </div>
+      <img [src]="'https://openweathermap.org/img/wn/' + w.weather[0].icon + '@4x.png'" 
+           [alt]="w.weather[0].description" class="weather-icon" referrerpolicy="no-referrer">
+    </div>
+
+    <div class="weather-stats">
+      <div class="stat-item">
+        <div class="stat-icon-wrapper">
+          <span class="material-icons stat-icon">water_drop</span>
+        </div>
+        <div class="stat-info">
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value">{{ w.main.humidity }}%</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon-wrapper">
+          <span class="material-icons stat-icon">air</span>
+        </div>
+        <div class="stat-info">
+          <div class="stat-label">Wind Speed</div>
+          <div class="stat-value">{{ w.wind.speed }} m/s</div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="weather-error">
+      <span class="material-icons error-icon">error_outline</span>
+      <p class="error-message">Weather data currently unavailable. Please check back later.</p>
+    </div>
+  }
+</div>

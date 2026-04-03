@@ -1,0 +1,140 @@
+.vacation-plan-section {
+  padding: 6rem 1.5rem;
+  background-color: rgba(249, 250, 251, 0.5);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-title {
+  font-size: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  color: var(--color-gray-600);
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-cols: 1fr;
+  gap: 2rem;
+}
+
+.plan-card {
+  background-color: var(--color-white);
+  border-radius: 2rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+.plan-image-wrapper {
+  height: 16rem;
+  overflow: hidden;
+}
+
+.plan-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.plan-card:hover .plan-image {
+  transform: scale(1.1);
+}
+
+.plan-info {
+  padding: 1.5rem;
+}
+
+.plan-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.plan-location {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.plan-price {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.plan-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--color-gray-400);
+}
+
+.plan-duration {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.duration-icon {
+  font-size: 0.875rem;
+}
+
+.plan-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.rating-icon {
+  color: var(--color-accent);
+  font-size: 0.875rem;
+}
+
+.rating-value {
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.section-footer {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.see-more-btn {
+  color: var(--color-primary);
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.see-more-btn:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 640px) {
+  .plans-grid {
+    grid-template-cols: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .vacation-plan-section {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+  
+  .plans-grid {
+    grid-template-cols: repeat(4, 1fr);
+  }
+}

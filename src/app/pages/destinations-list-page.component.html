@@ -1,0 +1,23 @@
+<div class="destinations-list-page">
+  <div class="destinations-container">
+    <header class="destinations-header">
+      <h1 class="destinations-title">All Destinations</h1>
+      <p class="destinations-subtitle">
+        Explore the diverse beauty of the Philippines, from white-sand beaches to emerald rice terraces.
+      </p>
+    </header>
+
+    @if (loading()) {
+      <div class="loading-container">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Discovering destinations...</p>
+      </div>
+    } @else {
+      <div class="destinations-grid">
+        @for (dest of destinations(); track dest.id) {
+          <app-destination-card [destination]="dest"></app-destination-card>
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<section class="vacation-plan-section">
+  <div class="section-header">
+    <h2 class="section-title">Best Vacation Plan</h2>
+    <p class="section-subtitle">
+      Plan your perfect vacation with our travel agency. Choose among hundreds of all-inclusive offer!
+    </p>
+  </div>
+
+  <div class="plans-grid">
+    @for (plan of plans(); track plan.id) {
+      <div class="plan-card">
+        <div class="plan-image-wrapper">
+          <img [src]="plan.image" [alt]="plan.location" 
+               class="plan-image" referrerpolicy="no-referrer">
+        </div>
+        <div class="plan-info">
+          <div class="plan-header">
+            <h3 class="plan-location">{{ plan.location }}</h3>
+            <span class="plan-price">{{ plan.price }}</span>
+          </div>
+          <div class="plan-footer">
+            <div class="plan-duration">
+              <span class="material-icons duration-icon">navigation</span>
+              <span>{{ plan.duration }}</span>
+            </div>
+            <div class="plan-rating">
+              <span class="material-icons rating-icon">star</span>
+              <span class="rating-value">{{ plan.rating }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="section-footer">
+    <button class="see-more-btn">See more</button>
+  </div>
+</section>

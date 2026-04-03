@@ -1,0 +1,42 @@
+<div class="register-page">
+  <div class="register-card">
+    <div class="register-header">
+      <div class="register-logo-wrapper">
+        <span class="material-icons register-logo">person_add</span>
+      </div>
+      <h1 class="register-title">Create Account</h1>
+      <p class="register-subtitle">Join the <span class="highlight">ExploreMorePH</span> community</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      <div class="form-group">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" id="name" formControlName="name"
+               class="form-input"
+               placeholder="Juan Dela Cruz">
+      </div>
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" formControlName="email"
+               class="form-input"
+               placeholder="juan@example.com">
+      </div>
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" id="password" formControlName="password"
+               class="form-input"
+               placeholder="••••••••">
+      </div>
+      
+      <button type="submit" [disabled]="registerForm.invalid"
+              class="register-submit-btn">
+        Start Your Journey
+      </button>
+    </form>
+
+    <div class="register-footer">
+      <span class="footer-text">Already have an account?</span>
+      <a routerLink="/login" class="footer-link">Login</a>
+    </div>
+  </div>
+</div>

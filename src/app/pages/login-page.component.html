@@ -1,0 +1,36 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo-wrapper">
+        <span class="material-icons login-logo">explore</span>
+      </div>
+      <h1 class="login-title">Welcome Back</h1>
+      <p class="login-subtitle">Login to your <span class="highlight">ExploreMorePH</span> account</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" formControlName="email"
+               class="form-input"
+               placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" id="password" formControlName="password"
+               class="form-input"
+               placeholder="••••••••">
+      </div>
+      
+      <button type="submit" [disabled]="loginForm.invalid" 
+              class="login-submit-btn">
+        Login to Explore
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <span class="footer-text">Don't have an account?</span>
+      <a routerLink="/register" class="footer-link">Create Account</a>
+    </div>
+  </div>
+</div>

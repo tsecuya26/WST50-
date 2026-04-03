@@ -1,0 +1,77 @@
+.search-bar-wrapper {
+  margin-top: 2.5rem;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  background-color: var(--color-white);
+  border: 2px solid var(--color-gray-100);
+  padding: 1rem 3rem;
+  border-radius: 1rem;
+  outline: none;
+  transition: var(--transition-base);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .search-input {
+    padding: 1.25rem 3.5rem;
+    font-size: 1rem;
+  }
+}
+
+.search-input:focus {
+  border-color: var(--color-primary);
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-gray-400);
+  transition: var(--transition-base);
+}
+
+@media (min-width: 768px) {
+  .search-icon {
+    left: 1.25rem;
+  }
+}
+
+.search-bar-wrapper:focus-within .search-icon {
+  color: var(--color-primary);
+}
+
+.search-button {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+@media (min-width: 768px) {
+  .search-button {
+    right: 0.75rem;
+    padding: 0.625rem 1.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+.search-button:hover {
+  opacity: 0.9;
+}

@@ -1,0 +1,31 @@
+<div class="favorites-page">
+  <div class="favorites-container">
+    <header class="favorites-header">
+      <h1 class="favorites-title">Your Favorites</h1>
+      <p class="favorites-subtitle">
+        Your personal collection of Philippine paradises. Plan your next adventure with the spots you love most.
+      </p>
+    </header>
+
+    @if (favoriteDestinations().length > 0) {
+      <div class="favorites-grid">
+        @for (dest of favoriteDestinations(); track dest.id) {
+          <app-destination-card [destination]="dest"></app-destination-card>
+        }
+      </div>
+    } @else {
+      <div class="empty-favorites">
+        <div class="empty-icon-wrapper">
+          <span class="material-icons empty-icon">favorite_border</span>
+        </div>
+        <h2 class="empty-title">No favorites yet</h2>
+        <p class="empty-description">
+          Start exploring our 7,641 islands and save the ones that capture your heart!
+        </p>
+        <button routerLink="/home" class="explore-btn">
+          Start Exploring
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,84 @@
+.booking-widget {
+  position: relative;
+  z-index: 20;
+  padding: 0 1.5rem;
+  margin-top: -4rem;
+}
+
+.booking-card {
+  background-color: var(--color-white);
+  padding: 2rem;
+  border-radius: 2rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.booking-item {
+  flex: 1;
+  width: 100%;
+}
+
+.item-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-gray-400);
+  margin-bottom: 0.5rem;
+}
+
+.item-icon {
+  font-size: 0.875rem;
+}
+
+.item-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.item-value {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.item-divider {
+  width: 1px;
+  height: 3rem;
+  background-color: var(--color-gray-100);
+  display: none;
+}
+
+.booking-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.booking-actions button {
+  flex: 1;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .booking-widget {
+    padding: 0 5rem;
+  }
+  
+  .booking-card {
+    flex-direction: row;
+  }
+  
+  .item-divider {
+    display: block;
+  }
+  
+  .booking-actions {
+    width: auto;
+  }
+}
